@@ -1,9 +1,9 @@
 ---
 ---
 <article class="research-work" id="publication-{{ entry.key }}" aria-labelledby="title-pub-{{ entry.key }}">
-  {% assign poster = entry.key | replace: 'axisbench', 'axis-bench' | append: '-poster.webp' %}
-  <a class="work-thumb" href="{{ entry.project }}" aria-label="View {{ entry.short_name | escape }}">
-    <img src="{{ poster | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="{{ entry.short_name | escape }}" loading="lazy" decoding="async">
+  {% assign figure_url = entry.key | append: '-fig1.png' | prepend: '/assets/img/publication_preview/' | relative_url %}
+  <a class="work-thumb" href="{{ figure_url }}" aria-label="Enlarge Figure 1 from {{ entry.short_name | escape }}">
+    <img src="{{ figure_url }}" alt="{{ entry.short_name | escape }} overview" loading="lazy" decoding="async">
   </a>
   {% include publication_body.liquid prefix="pub-" compact=true %}
 </article>
