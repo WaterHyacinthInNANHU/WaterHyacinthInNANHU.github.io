@@ -23,23 +23,5 @@
       <img src="{{ thumbnail | prepend: '/assets/img/publication_preview/' | relative_url }}" alt="{{ thumbnail_alt | escape }}" loading="lazy" decoding="async">
     </a>
   {% endif %}
-  <div class="work-body">
-    <h3 id="title-{{ entry.key }}"><a href="{{ entry.paper | default: entry.pdf | default: entry.html }}">{{ entry.display_title | default: entry.title }}</a></h3>
-    <div class="work-author-block">
-      <p class="work-authors" id="authors-{{ entry.key }}">
-        {%- for author in entry.author_array -%}
-          {%- unless forloop.first -%}, {% endunless -%}
-          {%- assign last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
-          {%- assign full_name = author.first | append: ' ' | append: last_name -%}
-          {%- if full_name == 'Mingxuan Yan' -%}<strong>{{ full_name }}</strong>{%- else -%}{{ full_name }}{%- endif -%}
-          {%- if author.last contains '*' -%}<sup>*</sup>{%- endif -%}
-        {%- endfor -%}
-      </p>
-      <button class="author-toggle" type="button" aria-expanded="false" aria-controls="authors-{{ entry.key }}" data-work="{{ entry.short_name | escape }}" hidden>Show all authors</button>
-      {% if entry.key == 'axis' %}<span class="equal-contribution">* Equal contribution</span>{% endif %}
-    </div>
-    <p class="work-venue">{% if entry.venue_url %}<a href="{{ entry.venue_url }}" title="{{ entry.display_venue | escape }}">{{ entry.short_venue | default: entry.display_venue }}</a>{% else %}{{ entry.display_venue }}{% endif %}</p>
-    {% if entry.homepage_summary %}<p class="work-summary">{{ entry.homepage_summary }}</p>{% endif %}
-    {% include featured_links.liquid %}
-  </div>
+  {% include publication_body.liquid %}
 </article>

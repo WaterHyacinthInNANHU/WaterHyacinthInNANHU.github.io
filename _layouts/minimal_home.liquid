@@ -46,6 +46,9 @@
           <section id="selected-papers" aria-labelledby="selected-heading">
             <h2 id="selected-heading">Selected Publications</h2>
             <div class="research-list">
+              {% bibliography --group_by none --template compact_publication --query @*[homepage_featured=true]* %}
+            </div>
+            <div class="research-list">
               {% bibliography --group_by none --template selected_work --query @*[homepage_secondary=true]* %}
             </div>
             <div class="research-list">
